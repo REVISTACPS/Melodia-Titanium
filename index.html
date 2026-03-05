@@ -1,216 +1,256 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canción</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: black;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
 
-        header {
-            width: 100%;
-            height: 200px;
-            background-image: url('https://i.ibb.co/sCFRJ9t/Dise-o-sin-t-tulo-11.png');
-            background-size: cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        h1 {
-            margin: 0;
-            font-size: 36px;
-        }
+<title>Melodía Educativa</title>
 
-        .container {
-            display: flex;
-            flex-direction: row;
-            width: 100%;
-            max-width: 1200px;
-            margin-top: 20px;
-        }
+<style>
+/* ===== ESTILO GENERAL ===== */
 
-        .left-container {
-            flex: 2;
-            padding: 20px;
-            background: white;
-            margin: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 600px;
-        }
+body{
+margin:0;
+font-family:Arial, sans-serif;
 
-        .right-container {
-            flex: 1;
-            padding: 20px;
-            background: white;
-            margin: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+/* Fondo degradado más elegante */
+background:linear-gradient(135deg,#1f3c88,#3a6073,#16222a);
 
-        .image-row {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
+display:flex;
+flex-direction:column;
+align-items:center;
 
-        .image-row img {
-            width: 100px;
-            height: 100px;
-            margin: 0 5px;
-        }
+/* Espacio lateral para que no se pegue a los bordes */
+padding:20px;
+}
 
-        button {
-            padding: 10px 15px;
-            font-size: 16px;
-            background-color: rgb(250, 5, 250);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 10px;
-        }
+/* ===== ENCABEZADO CON IMAGEN ===== */
 
-        button:hover {
-            background-color: green;
-        }
+header{
+width:100%;
+max-width:750px; /* más pequeño para dejar márgenes */
+margin-top:20px;
 
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-        }
+border-radius:12px;
+overflow:hidden;
 
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
+box-shadow:0 6px 18px rgba(0,0,0,0.3);
+}
 
-        .orange-container {
-            background-color: rgb(255, 0, 0);
-            flex-grow: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: black;
-            font-size: 20px;
-            margin-top: 10px;
-            border-radius: 5px;
-            padding: 10px;
-        }
+header img{
+width:100%;
+display:block;
+}
 
-        .orange-container img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: cover;
-            border-radius: 5px;
-        }
+/* ===== CONTENEDOR PRINCIPAL ===== */
 
-        .video-title {
-            font-size: 24px;
-            text-align: center;
-            background: rgb(243, 4, 4);
-            color: rgb(255, 255, 255);
-            padding: 5px;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
+.main{
+width:100%;
+max-width:750px; /* igual tamaño que el header */
+margin-top:20px;
 
-        .motivational-text {
-            margin-top: 10px;
-            font-size: 18px;
-            text-align: center;
-            color: white;
-            padding: 10px;
-            background-color: rgba(59, 8, 241, 0.904);
-            border-radius: 5px;
-        }
+padding:25px;
 
-        .image-background {
-            background-color: rgb(250, 14, 6);
-            width: 100%;
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 10px;
-            margin-top: 10px;
-        }
+background:white;
+border-radius:12px;
 
-        .image-background img {
-            width: 100%;
-            height: auto;
-            max-height: 100%;
-            object-fit: cover;
-        }
+box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
 
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-            .left-container, .right-container {
-                margin: 5px;
-                width: auto;
-            }
-        }
-    </style>
+/* ===== TITULO ===== */
+
+.title{
+text-align:center;
+font-size:24px;
+margin-bottom:20px;
+color:#333;
+}
+
+/* ===== VIDEO RESPONSIVE ===== */
+
+.video{
+position:relative;
+padding-bottom:56.25%;
+height:0;
+overflow:hidden;
+border-radius:10px;
+}
+
+.video iframe{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+border:0;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width:600px){
+
+.title{
+font-size:20px;
+}
+
+.main{
+padding:18px;
+}
+
+}
+
+/* ===== CAJA DE RECOMENDACIÓN EDUCATIVA ===== */
+
+.learning-tip{
+width:100%;
+max-width:750px;
+margin-top:25px;
+padding:20px;
+
+background:linear-gradient(135deg,#ffb347,#ff7e00);
+
+border-radius:12px;
+
+color:#fff;
+text-align:center;
+
+box-shadow:0 6px 18px rgba(0,0,0,0.25);
+
+font-size:16px;
+line-height:1.6;
+}
+
+.learning-tip h3{
+margin-bottom:10px;
+font-size:22px;
+}
+
+.learning-tip ul{
+list-style:none;
+padding:0;
+margin-top:10px;
+}
+
+.learning-tip li{
+margin:8px 0;
+font-size:15px;
+}
+
+/* ===== CONTENEDOR EDUCATIVO ===== */
+
+.learning-tip{
+width:100%;
+max-width:750px;
+margin-top:30px;
+padding:25px;
+
+background:linear-gradient(135deg,#ffb347,#ff8c00,#ff5f1f);
+
+border-radius:14px;
+color:white;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+
+text-align:center;
+}
+
+/* titulo */
+
+.learning-tip h3{
+font-size:24px;
+margin-bottom:10px;
+}
+
+/* subtitulo */
+
+.learning-tip p{
+font-size:16px;
+margin-bottom:20px;
+}
+
+/* tarjetas de consejos */
+
+.tip-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:12px;
+margin-top:15px;
+}
+
+/* cada consejo */
+
+.tip{
+background:rgba(255,255,255,0.2);
+padding:12px;
+border-radius:10px;
+font-size:14px;
+backdrop-filter:blur(3px);
+}
+
+/* iconos */
+
+.tip span{
+font-size:22px;
+display:block;
+margin-bottom:5px;
+}
+
+</style>
+
 </head>
+
 <body>
 
+<!-- ===== IMAGEN DEL TITULO ===== -->
+
 <header>
-    <h1>🌟✨ Melodía Educativa 🎶📚</h1>
+<img src="https://i.ibb.co/sCFRJ9t/Dise-o-sin-t-tulo-11.png" alt="Melodía Educativa">
 </header>
 
-<div class="container">
-    <div class="left-container">
-        <div class="video-title">Música para el Conocimiento</div>
-        <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/LDkRy6ISqrA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <div class="orange-container">
-            <img src="https://i.ibb.co/44DDXyB/Dise-o-sin-t-tulo-17.png" alt="Imagen">
-        </div>
-    </div>
-    
-    <div class="right-container">
-        <div class="image-row">
-            <img src="https://i.ibb.co/VLp3LC3/3.png" alt="Imagen 1">
-            <img src="https://i.ibb.co/WkH51Xq/1.png" alt="Imagen 2">
-            <img src="https://i.ibb.co/hmqMRXn/2.png" alt="Imagen 3">
-        </div>
-        <button onclick="window.location.href='https://ds182.github.io/soycps/';">Soy CPS</button> <!-- Botón que lleva a la URL proporcionada -->
-        
-        <div class="motivational-text">
-            ¡Aprender inglés es más fácil y divertido con canciones! 🎶
-        </div>
-        
-        <div class="image-background">
-            <img src="https://i.ibb.co/xYH3ZYz/GRAMAR-28.png" alt="Imagen de fondo">
-        </div>
-    </div>
+<!-- ===== CONTENIDO PRINCIPAL ===== -->
+
+<div class="main">
+
+<div class="title">
+🎶 Música para el Conocimiento
+</div>
+
+<div class="video">
+<iframe src="https://www.youtube.com/embed/LDkRy6ISqrA" allowfullscreen></iframe>
+</div>
+
+</div>
+
+<!-- ===== CONSEJO PARA APRENDER INGLES CON MUSICA ===== -->
+
+<div class="learning-tip">
+
+<h3>🎧 Aprende inglés con canciones 🎶</h3>
+
+<p>
+Una forma muy poderosa de mejorar tu inglés es escuchar canciones populares.
+Los segmentos repetidos te ayudan a reconocer <strong>vocabulario, frases y pronunciación</strong>.
+</p>
+
+<ul>
+
+<li>🎵 Escucha un fragmento corto varias veces</li>
+
+<li>🧠 Identifica palabras que ya conoces</li>
+
+<li>📖 Aprende nuevas frases dentro de la canción</li>
+
+<li>🔁 Repite el coro para mejorar tu pronunciación</li>
+
+<li>👂 Con el tiempo tu oído entenderá cada vez más</li>
+
+</ul>
+
+<p>
+✨ Poco a poco desarrollarás la habilidad de <strong>escuchar y comprender inglés de forma natural</strong>.
+</p>
+
 </div>
 
 </body>
